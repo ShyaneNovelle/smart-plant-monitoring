@@ -1,0 +1,21 @@
+#ifndef SECRETS_H
+#define SECRETS_H
+
+/* Device & Wi-Fi Credentials */
+#define DEVICE_ID           "PLANT-NODE-01"
+#define WIFI_SSID           "YOUR_WIFI_SSID"
+#define WIFI_PASS           "YOUR_WIFI_PASSWORD"
+
+/* Gmail SMTP (Implicit TLS, Port 465 - 16-char Google App Password) */
+#define GMAIL_USER          "your.sender@gmail.com"
+#define GMAIL_APP_PASS      "xxxxxxxxxxxxxxxx"
+#define GMAIL_RECIPIENT     "your.recipient@gmail.com"
+
+/* Telegram Bot API */
+#define TELEGRAM_BOT_TOKEN  "123456789:YOUR_TELEGRAM_BOT_TOKEN"
+#define TELEGRAM_CHAT_ID    "YOUR_TELEGRAM_CHAT_ID"
+
+/* Discord Webhook (Substituted for paid/restricted X and WhatsApp APIs with instructor notice) */
+#define DISCORD_WEBHOOK_URL "https://discord.com/api/webhooks/YOUR_WEBHOOK_ID/YOUR_TOKEN"
+
+#endif /* SECRETS_H */
