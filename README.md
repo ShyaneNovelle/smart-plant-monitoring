@@ -14,6 +14,26 @@ An event-driven IoT plant monitoring node built on the **ESP32-WROOM** using **E
 
 ---
 
+## Table of Contents
+- [Key Features](#key-features)
+- [Bench Prototype](#bench-prototype)
+- [Hardware & Pinout](#hardware--pinout)
+- [System Architecture & Design Decisions](#system-architecture--design-decisions)
+- [Getting Started & Reproducing the Demo](#getting-started--reproducing-the-demo)
+- [Repository Layout](#repository-layout)
+- [Documentation & Guides](#documentation--guides)
+
+---
+
+## Key Features
+- **Deterministic 5-Second Sampling:** `vTaskDelayUntil()` keeps sensor acquisition locked to a 5.0 s cadence regardless of Wi-Fi or TLS latency.
+- **Fault-Tolerant Sensing:** Validates DHT11 timing handshake, 8-bit checksum, and plausibility bounds (`0–60 °C`, `5–100%` RH) before queuing.
+- **3-Sample Hysteresis & Cooldown:** Prevents false alerts from transient noise and limits alert frequency (`15 s` in `DEMO_MODE`; `900 s` in standard operation).
+- **Multi-Channel TLS Alerts:** Dispatches SNTP-timestamped (`PST-8`) notifications sequentially over Gmail SMTP (Port 465), Telegram Bot API, and Discord Webhook with exponential backoff.
+- **Automated Verification:** Includes `cppcheck` static analysis and host-native Unity unit tests (`test/test_plant_logic.c`).
+
+---
+
 ## Bench Prototype
 
 ![Hardware Prototype](docs/results/hardware_setup.jpg)
@@ -126,5 +146,14 @@ smart-plant-monitoring/
 │   └── test_plant_logic.c     # Unity test suite for pure monitoring logic
 └── docs/
     ├── architecture/          # System block, wiring, FreeRTOS task, and data-flow diagrams
-    └── results/               # Hardware photo, serial logs, test reports & delivery captures
+    ├── results/               # Hardware photo, serial logs, test reports & delivery captures
+    ├── LAB_REPORT.md          # Detailed engineering lab report
+    └── TROUBLESHOOTING.md     # Common hardware, Wi-Fi, and test fixes
 ```
+
+---
+
+## Documentation & Guides
+- [Detailed Lab Report](docs/LAB_REPORT.md) — Objectives, hardware setup, FreeRTOS architecture, and `T1`–`T5` verification.
+- [Troubleshooting Guide](docs/TROUBLESHOOTING.md) — Fixes for `ESP_ERR_TIMEOUT`, ADC1/Wi-Fi contention, SNTP/TLS, and Windows native tests.
+- [Contributing Guidelines](CONTRIBUTING.md) — Branching, commit conventions, and pre-PR checks.
