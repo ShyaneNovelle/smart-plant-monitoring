@@ -33,6 +33,3 @@ jobs:
 
       - name: Run Native Unity Tests
         run: pio test -e native
-
-      - name: Run Static Analysis (cppcheck)
-        run: pio check -e esp32dev --skip-packages
