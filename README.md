@@ -157,3 +157,10 @@ smart-plant-monitoring/
 - [Detailed Lab Report](docs/LAB_REPORT.md) — Objectives, hardware setup, FreeRTOS architecture, and `T1`–`T5` verification.
 - [Troubleshooting Guide](docs/TROUBLESHOOTING.md) — Fixes for `ESP_ERR_TIMEOUT`, ADC1/Wi-Fi contention, SNTP/TLS, and Windows native tests.
 - [Contributing Guidelines](CONTRIBUTING.md) — Branching, commit conventions, and pre-PR checks.
+
+---
+
+## Contributors
+- **Shyane Novelle R. Canayan** (`@ShyaneNovelle`)
+- **Miche Louie B. Acompañado** (`@michelouieacompanado-prog`)
+- **Emmery Mendoza**
