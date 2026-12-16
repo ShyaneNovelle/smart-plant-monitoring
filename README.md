@@ -1,10 +1,36 @@
 # Smart Plant Monitoring System (ESP32 + FreeRTOS)
 
+[![Platform](https://img.shields.io/badge/Platform-ESP32--WROOM-blue?logo=espressif&logoColor=white)](https://www.espressif.com/)
+[![Framework](https://img.shields.io/badge/Framework-ESP--IDF-E7352C?logo=espressif&logoColor=white)](https://docs.espressif.com/projects/esp-idf/)
+[![RTOS](https://img.shields.io/badge/RTOS-FreeRTOS-00979D)](https://www.freertos.org/)
+[![Build Tool](https://img.shields.io/badge/Build-PlatformIO-FF7F00?logo=platformio&logoColor=white)](https://platformio.org/)
+[![Tests](https://img.shields.io/badge/Tests-Unity%20%2B%20cppcheck-success)](https://github.com/ThrowTheSwitch/Unity)
+
 An event-driven IoT plant monitoring node built on the **ESP32-WROOM** using **ESP-IDF** (`framework = espidf`) and **FreeRTOS**. The firmware samples ambient temperature, relative humidity, and soil moisture on a deterministic 5-second schedule, filters transient noise via 3-sample hysteresis, and dispatches TLS-encrypted alerts with SNTP timestamps across Gmail, Telegram, and Discord.
 
-**Author:** Shyane Novelle R. Canayan (BSCA – Section B186)  
+**Authors:** Shyane Novelle R. Canayan, Miche Louie B. Acompañado, Emmery Mendoza (BSCA – Section B186)  
 **Course:** BCA152 – Microcontrollers | Mindanao State University – Iligan Institute of Technology  
 **Instructor:** Asst. Prof. Paul Rodolf P. Castor, M.Sc.
+
+---
+
+## Table of Contents
+- [Key Features](#key-features)
+- [Bench Prototype](#bench-prototype)
+- [Hardware & Pinout](#hardware--pinout)
+- [System Architecture & Design Decisions](#system-architecture--design-decisions)
+- [Getting Started & Reproducing the Demo](#getting-started--reproducing-the-demo)
+- [Repository Layout](#repository-layout)
+- [Documentation & Guides](#documentation--guides)
+
+---
+
+## Key Features
+- **Deterministic 5-Second Sampling:** `vTaskDelayUntil()` keeps sensor acquisition locked to a 5.0 s cadence regardless of Wi-Fi or TLS latency.
+- **Fault-Tolerant Sensing:** Validates DHT11 timing handshake, 8-bit checksum, and plausibility bounds (`0–60 °C`, `5–100%` RH) before queuing.
+- **3-Sample Hysteresis & Cooldown:** Prevents false alerts from transient noise and limits alert frequency (`15 s` in `DEMO_MODE`; `900 s` in standard operation).
+- **Multi-Channel TLS Alerts:** Dispatches SNTP-timestamped (`PST-8`) notifications sequentially over Gmail SMTP (Port 465), Telegram Bot API, and Discord Webhook with exponential backoff.
+- **Automated Verification:** Includes `cppcheck` static analysis and host-native Unity unit tests (`test/test_plant_logic.c`).
 
 ---
 
@@ -68,7 +94,7 @@ Rather than relying on a blocking Arduino-style `loop()`, the firmware separates
 Credentials are kept out of version control via `.gitignore`. Create your local `include/secrets.h` from the sanitized template:
 
 ```bash
-git clone [https://github.com/ShyaneNovelle/smart-plant-monitoring.git](https://github.com/ShyaneNovelle/smart-plant-monitoring.git)
+git clone https://github.com/ShyaneNovelle/smart-plant-monitoring.git
 cd smart-plant-monitoring
 cp config.example include/secrets.h
 ```
@@ -120,5 +146,14 @@ smart-plant-monitoring/
 │   └── test_plant_logic.c     # Unity test suite for pure monitoring logic
 └── docs/
     ├── architecture/          # System block, wiring, FreeRTOS task, and data-flow diagrams
-    └── results/               # Hardware photo, serial logs, test reports & delivery captures
+    ├── results/               # Hardware photo, serial logs, test reports & delivery captures
+    ├── LAB_REPORT.md          # Detailed engineering lab report
+    └── TROUBLESHOOTING.md     # Common hardware, Wi-Fi, and test fixes
 ```
+
+---
+
+## Documentation & Guides
+- [Detailed Lab Report](docs/LAB_REPORT.md) — Objectives, hardware setup, FreeRTOS architecture, and `T1`–`T5` verification.
+- [Troubleshooting Guide](docs/TROUBLESHOOTING.md) — Fixes for `ESP_ERR_TIMEOUT`, ADC1/Wi-Fi contention, SNTP/TLS, and Windows native tests.
+- [Contributing Guidelines](CONTRIBUTING.md) — Branching, commit conventions, and pre-PR checks.
