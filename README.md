@@ -1,5 +1,11 @@
 # Smart Plant Monitoring System (ESP32 + FreeRTOS)
 
+[![Platform](https://img.shields.io/badge/Platform-ESP32--WROOM-blue?logo=espressif&logoColor=white)](https://www.espressif.com/)
+[![Framework](https://img.shields.io/badge/Framework-ESP--IDF-E7352C?logo=espressif&logoColor=white)](https://docs.espressif.com/projects/esp-idf/)
+[![RTOS](https://img.shields.io/badge/RTOS-FreeRTOS-00979D)](https://www.freertos.org/)
+[![Build Tool](https://img.shields.io/badge/Build-PlatformIO-FF7F00?logo=platformio&logoColor=white)](https://platformio.org/)
+[![Tests](https://img.shields.io/badge/Tests-Unity%20%2B%20cppcheck-success)](https://github.com/ThrowTheSwitch/Unity)
+
 An event-driven IoT plant monitoring node built on the **ESP32-WROOM** using **ESP-IDF** (`framework = espidf`) and **FreeRTOS**. The firmware samples ambient temperature, relative humidity, and soil moisture on a deterministic 5-second schedule, filters transient noise via 3-sample hysteresis, and dispatches TLS-encrypted alerts with SNTP timestamps across Gmail, Telegram, and Discord.
 
 **Author:** Shyane Novelle R. Canayan (BSCA – Section B186)  
@@ -68,7 +74,7 @@ Rather than relying on a blocking Arduino-style `loop()`, the firmware separates
 Credentials are kept out of version control via `.gitignore`. Create your local `include/secrets.h` from the sanitized template:
 
 ```bash
-git clone [https://github.com/ShyaneNovelle/smart-plant-monitoring.git](https://github.com/ShyaneNovelle/smart-plant-monitoring.git)
+git clone https://github.com/ShyaneNovelle/smart-plant-monitoring.git
 cd smart-plant-monitoring
 cp config.example include/secrets.h
 ```
