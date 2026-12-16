@@ -3,7 +3,7 @@
 **Course:** BCA152 – Microcontrollers  
 **Institution:** Mindanao State University – Iligan Institute of Technology  
 **Instructor:** Asst. Prof. Paul Rodolf P. Castor, M.Sc.  
-**Author:** Shyane Novelle R. Canayan (BSCA – Section B186)  
+**Authors:** Shyane Novelle R. Canayan, Miche Louie B. Acompañado, Emmery Mendoza (BSCA – Section B186)  
 
 ---
 
