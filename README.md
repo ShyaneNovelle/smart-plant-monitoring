@@ -8,9 +8,7 @@
 
 An event-driven IoT plant monitoring node built on the **ESP32-WROOM** using **ESP-IDF** (`framework = espidf`) and **FreeRTOS**. The firmware samples ambient temperature, relative humidity, and soil moisture on a deterministic 5-second schedule, filters transient noise via 3-sample hysteresis, and dispatches TLS-encrypted alerts with SNTP timestamps across Gmail, Telegram, and Discord.
 
-**Authors:** Shyane Novelle R. Canayan
-             Miche Louie B. Acompañado
-             Emmery Mendoza   
+**Authors:** Shyane Novelle R. Canayan, Miche Louie B. Acompañado, Emmery Mendoza   
 **Course:** BCA152 – Microcontrollers | Mindanao State University – Iligan Institute of Technology  
 **Instructor:** Asst. Prof. Paul Rodolf P. Castor, M.Sc.
 
