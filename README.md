@@ -1,3 +1,5 @@
+<div align="center">
+
 # Smart Plant Monitoring System (ESP32 + FreeRTOS)
 
 [![Platform](https://img.shields.io/badge/Platform-ESP32--WROOM-blue?logo=espressif&logoColor=white)](https://www.espressif.com/)
@@ -6,10 +8,24 @@
 [![Build Tool](https://img.shields.io/badge/Build-PlatformIO-FF7F00?logo=platformio&logoColor=white)](https://platformio.org/)
 [![Tests](https://img.shields.io/badge/Tests-Unity%20%2B%20cppcheck-success)](https://github.com/ThrowTheSwitch/Unity)
 
+</div>
+
+**Authors:**  
+Miche Louie B. Acompañado  
+Shyane Novelle R. Canayan  
+Emmery Mendoza  
+
+**Program:** BS Computer Applications — Mindanao State University – Iligan Institute of Technology (MSU-IIT)  
+**Course:** BCA152 – Microcontrollers  
+**Instructor:** Asst. Prof. Paul Rodolf P. Castor, M.Sc.
+
+
+---
+
+##  Overview
+
 An event-driven IoT plant monitoring node built on the **ESP32-WROOM** using **ESP-IDF** (`framework = espidf`) and **FreeRTOS**. The firmware samples ambient temperature, relative humidity, and soil moisture on a deterministic 5-second schedule, filters transient noise via 3-sample hysteresis, and dispatches TLS-encrypted alerts with SNTP timestamps across Gmail, Telegram, and Discord.
  
-**Course:** BCA152 – Microcontrollers | Mindanao State University – Iligan Institute of Technology  
-**Instructor:** Asst. Prof. Paul Rodolf P. Castor, M.Sc.
 
 ---
 
@@ -159,7 +175,4 @@ smart-plant-monitoring/
 
 ---
 
-## Contributors
-- **Shyane Novelle R. Canayan** (`@ShyaneNovelle`)
-- **Miche Louie B. Acompañado** (`@michelouieacompanado-prog`)
-- **Emmery Mendoza**
+
